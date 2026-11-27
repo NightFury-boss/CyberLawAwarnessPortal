@@ -11,7 +11,6 @@ import { TargetedInterventionsPanel, RecentActivityStream } from '../components/
 import DashboardQuizPractice from '../components/dashboard/DashboardQuizPractice';
 import BehavioralEvolution from '../components/dashboard/BehavioralEvolution';
 import DashboardHistory from '../components/dashboard/DashboardHistory';
-import DefensivePortfolioModal from '../components/dashboard/DefensivePortfolioModal';
 import QuizRecallModal from '../components/dashboard/QuizRecallModal';
 import { selectAuthoritativeRecallCounts } from '../utils/evidenceSelectors';
 
@@ -43,18 +42,6 @@ function Dashboard({ user, progressTrigger }) {
   const [errorMessage, setErrorMessage] = useState('');
   const [actionNotice, setActionNotice] = useState(null);
   const [activePathwayForRunner, setActivePathwayForRunner] = useState(null);
-  const [isPortfolioModalOpen, setIsPortfolioModalOpen] = useState(false);
-  const [portfolioInitialPillar, setPortfolioInitialPillar] = useState(null);
-
-  const handleOpenPortfolioModal = (target = null) => {
-    setPortfolioInitialPillar(typeof target === 'string' ? target : null);
-    setIsPortfolioModalOpen(true);
-  };
-
-  const handleClosePortfolioModal = () => {
-    setIsPortfolioModalOpen(false);
-    setPortfolioInitialPillar(null);
-  };
 
   const fetchDashboardData = useCallback(async (silent = false) => {
     if (!silent) {
@@ -380,7 +367,6 @@ function Dashboard({ user, progressTrigger }) {
                 completedRecallCount={completedRecallCount}
                 passedRecallCount={passedRecallCount}
                 conceptRecallCount={conceptRecallCount}
-                onOpenPortfolioModal={() => handleOpenPortfolioModal()}
               />
 
               {/* 3. Learning Content */}
@@ -461,7 +447,6 @@ function Dashboard({ user, progressTrigger }) {
             completedRecallCount={completedRecallCount}
             passedRecallCount={passedRecallCount}
             conceptRecallCount={conceptRecallCount}
-            onOpenPortfolioModal={() => handleOpenPortfolioModal()}
           />
 
           {/* ========================================================================= */}
@@ -483,7 +468,6 @@ function Dashboard({ user, progressTrigger }) {
             nextReinforcePathway={nextReinforcePathway}
             onLaunchRunner={handleLaunchRunner}
             onLaunchQuizRecall={() => setIsQuizRecallModalOpen(true)}
-            onOpenPortfolioModal={() => handleOpenPortfolioModal()}
           />
 
           {/* ========================================================================= */}
@@ -580,17 +564,6 @@ function Dashboard({ user, progressTrigger }) {
         onRecallCompleted={() => {
           // Defer full dashboard refresh until modal is closed to preserve learner's feedback
         }}
-      />
-
-      {/* Official Verified Defensive Learning Portfolio Modal */}
-      <DefensivePortfolioModal
-        isOpen={isPortfolioModalOpen}
-        onClose={handleClosePortfolioModal}
-        portfolioData={portfolioData}
-        initialPillar={portfolioInitialPillar}
-        user={user}
-        progress={progress}
-        trajectoryData={trajectoryData}
       />
     </div>
   );

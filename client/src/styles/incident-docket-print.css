@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Incident Docket Print Stylesheet
+   Isolates the Incident Docket for clean, standalone A4 printing.
+   Hides all website chrome, navigation, headers, footers, forms, and
+   unrelated Prevention page sections.
+   ========================================================================== */
+
+/* Screen default: print document is strictly hidden */
+.incident-docket-print-document {
+  display: none !important;
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 14mm 16mm 14mm;
+  }
+
+  *,
+  *::before,
+  *::after {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-sizing: border-box !important;
+  }
+
+  html,
+  body {
+    width: 100% !important;
+    height: auto !important;
+    min-height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    background-color: #ffffff !important;
+    color: #1a1a1a !important;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+    overflow: visible !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     1. Hide all global chrome, navigation, footers, sidebars, buttons, widgets
+     -------------------------------------------------------------------------- */
+  header,
+  nav,
+  aside,
+  footer,
+  .navbar,
+  .site-footer,
+  .workspace-sidebar,
+  .workspace-topbar,
+  .mobile-drawer,
+  .beta-banner,
+  .feedback-modal-backdrop,
+  .feedback-btn,
+  .print-hidden,
+  .editorial-page-header,
+  .editorial-rule,
+  .workspace-breadcrumb,
+  .btn,
+  button,
+  input,
+  select,
+  textarea {
+    display: none !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     2. Hide unrelated Prevention page sections
+     -------------------------------------------------------------------------- */
+  .prevention-page-container > *:not(.prevention-quick-sections),
+  .prevention-quick-sections > *:not(#docket),
+  #docket > header.prevention-section-header,
+  .prevention-docket-workspace-banner,
+  .prevention-referral-card,
+  .prevention-emergency-hero-callout,
+  .prevention-urgent-strip,
+  .prevention-anchor-habits-grid,
+  .prevention-safeguards-grid,
+  .prevention-psych-flags-grid,
+  .prevention-protocols-grid,
+  .prevention-forensic-board {
+    display: none !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     3. Neutralize layout containers for direct full-width document flow
+     -------------------------------------------------------------------------- */
+  .prevention-page-container,
+  .prevention-quick-sections,
+  #docket,
+  .prevention-docket-workspace-card,
+  .prevention-docket-workspace-body,
+  #emergency-incident-docket {
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow: visible !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     4. Hide on-screen docket elements (forms, toggles, tabs, buttons, preview)
+     -------------------------------------------------------------------------- */
+  .incident-docket-screen-only,
+  #emergency-incident-docket > *:not(.incident-docket-print-document) {
+    display: none !important;
+  }
+
+  /* --------------------------------------------------------------------------
+     5. Display and format the standalone A4 Incident Docket document
+     -------------------------------------------------------------------------- */
+  .incident-docket-print-document {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    font-size: 9.5pt !important;
+    line-height: 1.45 !important;
+  }
+
+  /* Document Header */
+  .docket-print-header {
+    border-bottom: 2pt solid #0f2537 !important;
+    padding-bottom: 8pt !important;
+    margin-bottom: 10pt !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  .docket-print-meta-bar {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    font-size: 8pt !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.05em !important;
+    color: #555555 !important;
+    margin-bottom: 4pt !important;
+  }
+
+  .docket-print-title {
+    font-size: 14pt !important;
+    font-weight: 700 !important;
+    color: #0f2537 !important;
+    margin: 0 0 3pt 0 !important;
+    letter-spacing: -0.01em !important;
+    line-height: 1.2 !important;
+  }
+
+  .docket-print-subtitle {
+    font-size: 9pt !important;
+    color: #4b5563 !important;
+    margin: 0 0 6pt 0 !important;
+  }
+
+  .docket-print-targets {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 12pt !important;
+    font-size: 8.5pt !important;
+    color: #374151 !important;
+    background: #f8fafc !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 5pt 8pt !important;
+    border-radius: 3pt !important;
+  }
+
+  /* Mandatory Educational & Personal Record Notice */
+  .docket-print-notice {
+    background: #fffbeb !important;
+    border: 1pt solid #fde68a !important;
+    border-left: 3pt solid #d97706 !important;
+    padding: 6pt 8pt !important;
+    margin-bottom: 10pt !important;
+    font-size: 8.2pt !important;
+    line-height: 1.4 !important;
+    color: #78350f !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  /* Section Styling */
+  .docket-print-section {
+    margin-bottom: 11pt !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+
+  .docket-print-section-title {
+    font-size: 10pt !important;
+    font-weight: 700 !important;
+    color: #0f2537 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+    border-bottom: 1pt solid #cbd5e1 !important;
+    padding-bottom: 3pt !important;
+    margin: 0 0 6pt 0 !important;
+    page-break-after: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Key-Value Details Grid */
+  .docket-print-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 5pt 14pt !important;
+    margin-bottom: 6pt !important;
+  }
+
+  .docket-print-row {
+    font-size: 9pt !important;
+    line-height: 1.35 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    border-bottom: 0.5pt solid #f1f5f9 !important;
+    padding-bottom: 2pt !important;
+  }
+
+  .docket-print-label {
+    font-weight: 600 !important;
+    color: #4b5563 !important;
+    margin-right: 6pt !important;
+  }
+
+  .docket-print-val {
+    color: #111827 !important;
+    text-align: right !important;
+    word-break: break-word !important;
+  }
+
+  .docket-print-val-mono {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-weight: 600 !important;
+  }
+
+  .docket-print-val-highlight {
+    font-weight: 700 !important;
+    color: #dc2626 !important;
+  }
+
+  /* Text Blocks & Modus Operandi */
+  .docket-print-text-block {
+    background: #f8fafc !important;
+    border: 1pt solid #e2e8f0 !important;
+    padding: 6pt 8pt !important;
+    border-radius: 3pt !important;
+    font-size: 8.8pt !important;
+    line-height: 1.45 !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    color: #1f2937 !important;
+  }
+
+  /* Evidence List */
+  .docket-print-evidence-list {
+    margin: 0 !important;
+    padding-left: 14pt !important;
+    font-size: 8.8pt !important;
+    line-height: 1.4 !important;
+    color: #1f2937 !important;
+  }
+
+  .docket-print-evidence-list li {
+    margin-bottom: 3pt !important;
+  }
+
+  /* Statutory & Prayer Boxes */
+  .docket-print-statute-box {
+    font-size: 8.5pt !important;
+    line-height: 1.38 !important;
+    color: #374151 !important;
+  }
+
+  .docket-print-statute-item {
+    margin-bottom: 4pt !important;
+  }
+
+  .docket-print-statute-item strong {
+    color: #0f2537 !important;
+  }
+
+  /* Call Script Specific Formats */
+  .docket-print-script-dialogue {
+    background: #f8fafc !important;
+    border-left: 3pt solid #2563eb !important;
+    padding: 6pt 10pt !important;
+    margin-bottom: 8pt !important;
+    font-size: 9pt !important;
+    line-height: 1.45 !important;
+  }
+
+  .docket-print-dialogue-step {
+    margin-bottom: 6pt !important;
+  }
+
+  .docket-print-dialogue-step strong {
+    color: #1e40af !important;
+  }
+
+  /* Footer & Signature Placeholder */
+  .docket-print-footer {
+    border-top: 1pt solid #cbd5e1 !important;
+    padding-top: 6pt !important;
+    margin-top: 10pt !important;
+    font-size: 7.8pt !important;
+    color: #6b7280 !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+

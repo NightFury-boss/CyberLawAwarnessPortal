@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import '../../styles/incident-docket-print.css';
 
 const COMMON_BANKS = [
   'State Bank of India (SBI)',
@@ -194,6 +195,17 @@ CALL OPERATOR GUIDANCE NOTE:
 Reporting within the first 2-3 hours ("Golden Hour") optimizes CFCFRMS inter-bank hold alerts. However, reporting at any subsequent time remains vital and accepted 24/7 on 1930. Account freezing depends on transaction clearance velocity; recovery cannot be guaranteed.`;
   };
 
+  const getEvidenceItems = () => {
+    const items = [];
+    if (formData.evidenceChecklist.smsSaved) items.push('Bank SMS debit alert containing transaction UTR and timestamp preserved.');
+    if (formData.evidenceChecklist.statementSaved) items.push('Screenshot of banking app debit entry / mini-statement extracted.');
+    if (formData.evidenceChecklist.qrSaved) items.push('Screenshot of fraudulent UPI QR code / beneficiary profile recorded.');
+    if (formData.evidenceChecklist.callLogSaved) items.push('Call log screenshot verifying incoming suspect call time and duration preserved.');
+    if (formData.evidenceChecklist.chatSaved) items.push('Complete WhatsApp / Telegram / SMS chat transcript exported and retained.');
+    if (formData.evidenceChecklist.accountBlocked) items.push('Compromised banking credentials / UPI ID / debit card blocked through official bank helpline.');
+    return items;
+  };
+
   // Generate Written Formal Grievance Letter (for cybercrime.gov.in & Bank Branch Manager)
   const generateWrittenDocket = () => {
     const lossText = formData.financialLoss ? `₹${Number(formData.financialLoss).toLocaleString('en-IN')}` : '[Amount in ₹]';
@@ -201,14 +213,7 @@ Reporting within the first 2-3 hours ("Golden Hour") optimizes CFCFRMS inter-ban
     const utrText = formData.transactionUtr ? formData.transactionUtr.trim() : '[Transaction Reference / UTR]';
     const benefText = formData.suspectBeneficiary ? formData.suspectBeneficiary.trim() : '[Fraudulent UPI ID / Account Number]';
     const suspectPhoneText = formData.suspectPhone ? formData.suspectPhone.trim() : '[Suspect Contact Number]';
-
-    const evidenceItems = [];
-    if (formData.evidenceChecklist.smsSaved) evidenceItems.push('Bank SMS debit alert containing transaction UTR and timestamp preserved.');
-    if (formData.evidenceChecklist.statementSaved) evidenceItems.push('Screenshot of banking app debit entry / mini-statement extracted.');
-    if (formData.evidenceChecklist.qrSaved) evidenceItems.push('Screenshot of fraudulent UPI QR code / beneficiary profile recorded.');
-    if (formData.evidenceChecklist.callLogSaved) evidenceItems.push('Call log screenshot verifying incoming suspect call time and duration preserved.');
-    if (formData.evidenceChecklist.chatSaved) evidenceItems.push('Complete WhatsApp / Telegram / SMS chat transcript exported and retained.');
-    if (formData.evidenceChecklist.accountBlocked) evidenceItems.push('Compromised banking credentials / UPI ID / debit card blocked through official bank helpline.');
+    const evidenceItems = getEvidenceItems();
 
     return `FORMAL CYBER FRAUD INCIDENT REPORT & GRIEVANCE DOCKET
 Document Generated: ${new Date().toLocaleString('en-IN')}
@@ -326,6 +331,15 @@ OPERATIONAL & PRIVACY DISCLAIMER:
     window.print();
   };
 
+  const [docGeneratedAt] = useState(() => new Date().toLocaleString('en-IN'));
+  const categoryLabel = INCIDENT_CATEGORIES.find(c => c.id === formData.incidentType)?.label || formData.incidentType;
+  const lossFormatted = formData.financialLoss ? `₹${Number(formData.financialLoss).toLocaleString('en-IN')}` : '[Amount in ₹]';
+  const accFormatted = formData.accountLast4 ? `XX${formData.accountLast4}` : '[Last 4 digits]';
+  const utrFormatted = formData.transactionUtr ? formData.transactionUtr.trim() : '[Transaction Reference / UTR]';
+  const benefFormatted = formData.suspectBeneficiary ? formData.suspectBeneficiary.trim() : '[Fraudulent UPI ID / Beneficiary Account]';
+  const suspectPhoneFormatted = formData.suspectPhone ? formData.suspectPhone.trim() : '[Suspect Contact Number / Handle]';
+  const evidenceItems = getEvidenceItems();
+
   return (
     <div
       id="emergency-incident-docket"
@@ -340,7 +354,9 @@ OPERATIONAL & PRIVACY DISCLAIMER:
         color: 'var(--text-primary)'
       }}
     >
-      {/* Header Banner */}
+      {/* Screen-Only Interactive Workspace */}
+      <div className="incident-docket-screen-only">
+        {/* Header Banner */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: '16px', borderBottom: '1px solid var(--color-border)', paddingBottom: '16px', marginBottom: '20px' }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
@@ -889,6 +905,275 @@ OPERATIONAL & PRIVACY DISCLAIMER:
             📞 Dial 1930 Helpline Now
           </a>
         </div>
+      </div>
+    </div>
+    {/* End Screen-Only Interactive Workspace */}
+
+      {/* Standalone Printable Incident Document (Isolated via @media print) */}
+      <div className="incident-docket-print-document" aria-hidden="true">
+        {activeTab === 'callScript' ? (
+          <div>
+            {/* Call Script Print Header */}
+            <header className="docket-print-header">
+              <div className="docket-print-meta-bar">
+                <span>Cyber Law Awareness Portal • Citizen Emergency Incident Assistance</span>
+                <span>Generated: {docGeneratedAt}</span>
+              </div>
+              <h1 className="docket-print-title">1930 HELPLINE CALL BRIEFING SCRIPT</h1>
+              <div className="docket-print-subtitle">Structured Verbal Script for National Cybercrime Reporting Helpline (1930) / CFCFRMS Hold</div>
+              <div className="docket-print-targets">
+                <span><strong>Helpline:</strong> National Cybercrime Reporting Helpline 1930 (Toll-Free, 24/7)</span>
+                <span><strong>System:</strong> Citizen Financial Cyber Fraud Reporting and Management System (CFCFRMS)</span>
+              </div>
+            </header>
+
+            {/* Mandatory Personal Record Notice */}
+            <div className="docket-print-notice">
+              <strong>Personal Incident Record Notice:</strong> This document is a structured personal record prepared by the citizen to assist in verbal reporting over the 1930 National Cybercrime Helpline. It is an educational awareness record and does not constitute an official police complaint acknowledgement or formal statutory certification.
+            </div>
+
+            {/* Section 1: Quick Transaction Reference */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">I. Quick Transaction Identifiers (Keep Ready for Operator)</div>
+              <div className="docket-print-grid">
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Total Amount Debited:</span>
+                  <span className="docket-print-val docket-print-val-highlight">{lossFormatted}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Date &amp; Time of Debit:</span>
+                  <span className="docket-print-val">{formData.incidentDate} at {formData.incidentTime}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Debited Bank:</span>
+                  <span className="docket-print-val">{bankDisplayName}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Debited Account / Card:</span>
+                  <span className="docket-print-val docket-print-val-mono">{accFormatted}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Transfer Mode:</span>
+                  <span className="docket-print-val">{formData.transferMode}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Transaction UTR / Ref:</span>
+                  <span className="docket-print-val docket-print-val-mono">{utrFormatted}</span>
+                </div>
+                <div className="docket-print-row" style={{ gridColumn: '1 / -1' }}>
+                  <span className="docket-print-label">Phonetic UTR (Spaced for Speech):</span>
+                  <span className="docket-print-val docket-print-val-mono">{formattedUtrForSpeech}</span>
+                </div>
+                <div className="docket-print-row" style={{ gridColumn: '1 / -1' }}>
+                  <span className="docket-print-label">Fraudulent Beneficiary / UPI ID:</span>
+                  <span className="docket-print-val docket-print-val-mono">{benefFormatted}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Section 2: Exact Operator Briefing Dialogue */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">II. Verbal Dialogue Script (Read Aloud to 1930 Operator)</div>
+              <div className="docket-print-script-dialogue">
+                <div className="docket-print-dialogue-step">
+                  <em>&quot;Hello Officer, I am calling the National Cybercrime Helpline 1930 to urgently report an unauthorized financial cyber fraud transaction for CFCFRMS hold action.&quot;</em>
+                </div>
+                <div className="docket-print-dialogue-step">
+                  <strong>1. Incident Occurrence:</strong> &quot;The unauthorized debit occurred on {formData.incidentDate} at approximately {formData.incidentTime}.&quot;
+                </div>
+                <div className="docket-print-dialogue-step">
+                  <strong>2. Debited Account:</strong> &quot;My account is with {bankDisplayName}, account/card ending in {accFormatted}, transfer mode {formData.transferMode}.&quot;
+                </div>
+                <div className="docket-print-dialogue-step">
+                  <strong>3. Amount Defrauded:</strong> &quot;The total defrauded amount is {lossFormatted}.&quot;
+                </div>
+                <div className="docket-print-dialogue-step">
+                  <strong>4. Transaction Reference (UTR):</strong> &quot;The bank reference UTR number is {utrFormatted} (read as: {formattedUtrForSpeech}).&quot;
+                </div>
+                <div className="docket-print-dialogue-step">
+                  <strong>5. Fraudulent Beneficiary:</strong> &quot;The funds were credited to destination account / UPI ID: {benefFormatted}.&quot;
+                </div>
+                <div className="docket-print-dialogue-step">
+                  <strong>6. Suspect Contact &amp; Modus Operandi:</strong> &quot;The suspect contacted me via {formData.suspectChannel} ({suspectPhoneFormatted}). Summary of pretext: {formData.suspectPretext}&quot;
+                </div>
+                <div className="docket-print-dialogue-step">
+                  <strong>7. Action Requested:</strong> &quot;Please log this in CFCFRMS immediately and dispatch an inter-bank freeze/hold alert to the destination bank nodal desk before secondary mule dispersal.&quot;
+                </div>
+              </div>
+            </div>
+
+            {/* Section 3: Call Operator Guidance */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">III. Operator Guidance &amp; Golden Hour Information</div>
+              <div className="docket-print-text-block">
+                • <strong>Reporting Velocity:</strong> Reporting within the first 2–3 hours (&quot;Golden Hour&quot;) optimizes CFCFRMS inter-bank hold alert speed. However, reporting at any subsequent time remains legally valid and officially processed 24/7 on 1930.<br />
+                • <strong>Freezing Mechanism:</strong> Account freezing depends on transaction clearance velocity across destination banks; fund recovery cannot be guaranteed.<br />
+                • <strong>Next Step:</strong> After completing the 1930 call, note your complaint acknowledgement number and file formal written grievance at cybercrime.gov.in and your home bank branch.
+              </div>
+            </div>
+
+            {/* Print Footer */}
+            <footer className="docket-print-footer">
+              <span>National Cybercrime Helpline: 1930 • Portal: cybercrime.gov.in</span>
+              <span>Personal Incident Record • Zero Server Telemetry</span>
+            </footer>
+          </div>
+        ) : (
+          <div>
+            {/* Written Docket Print Header */}
+            <header className="docket-print-header">
+              <div className="docket-print-meta-bar">
+                <span>Cyber Law Awareness Portal • Citizen Emergency Incident Assistance</span>
+                <span>Document Generated: {docGeneratedAt}</span>
+              </div>
+              <h1 className="docket-print-title">CYBER FRAUD INCIDENT RECORD &amp; GRIEVANCE DOCKET</h1>
+              <div className="docket-print-subtitle">Formal Incident Summary for National Cybercrime Reporting Portal &amp; Bank Branch Manager</div>
+              <div className="docket-print-targets">
+                <span><strong>Target 1:</strong> National Cybercrime Reporting Portal (cybercrime.gov.in / CFCFRMS Module)</span>
+                <span><strong>Target 2:</strong> Branch Manager &amp; Nodal Grievance Officer, {bankDisplayName}</span>
+              </div>
+            </header>
+
+            {/* Mandatory Personal Record Notice */}
+            <div className="docket-print-notice">
+              <strong>Personal Incident Record Notice:</strong> This document is a structured personal record compiled by the citizen to assist in immediate emergency reporting (Helpline 1930 / cybercrime.gov.in) and formal banking dispute coordination under RBI regulations. It is an educational awareness record and does not constitute an official police complaint acknowledgement, First Information Report (FIR), or formal statutory certification.
+            </div>
+
+            {/* Section I: Incident Summary & Transaction Particulars */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">I. Incident Summary &amp; Transaction Particulars</div>
+              <div className="docket-print-grid">
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Nature of Cybercrime:</span>
+                  <span className="docket-print-val">{categoryLabel}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Date &amp; Time of Debit:</span>
+                  <span className="docket-print-val">{formData.incidentDate} at {formData.incidentTime}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Total Amount Debited:</span>
+                  <span className="docket-print-val docket-print-val-highlight">{lossFormatted}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Payment Transfer Mode:</span>
+                  <span className="docket-print-val">{formData.transferMode}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Debited Bank:</span>
+                  <span className="docket-print-val">{bankDisplayName}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Debited Account / Card:</span>
+                  <span className="docket-print-val docket-print-val-mono">{accFormatted}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Transaction ID / UTR Number:</span>
+                  <span className="docket-print-val docket-print-val-mono">{utrFormatted}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Destination Beneficiary / UPI:</span>
+                  <span className="docket-print-val docket-print-val-mono">{benefFormatted}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Section II: Suspect Details & Modus Operandi */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">II. Suspect Contact Details &amp; Modus Operandi</div>
+              <div className="docket-print-grid" style={{ marginBottom: '6pt' }}>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Communication Channel:</span>
+                  <span className="docket-print-val">{formData.suspectChannel}</span>
+                </div>
+                <div className="docket-print-row">
+                  <span className="docket-print-label">Suspect Contact / Social Handle:</span>
+                  <span className="docket-print-val docket-print-val-mono">{suspectPhoneFormatted}</span>
+                </div>
+              </div>
+              <div className="docket-print-text-block">
+                <strong>Factual Chronology / Modus Operandi:</strong><br />
+                &quot;{formData.suspectPretext || 'Unauthorized debit executed through deception or unauthorized computer resource access.'}&quot;
+              </div>
+            </div>
+
+            {/* Section III: Evidence Preservation Inventory */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">III. Evidence Preservation Inventory</div>
+              <ul className="docket-print-evidence-list">
+                {evidenceItems.length > 0 ? (
+                  evidenceItems.map((item, idx) => (
+                    <li key={idx}><strong>[✓] Preserved:</strong> {item}</li>
+                  ))
+                ) : (
+                  <li><strong>[✓] Preserved:</strong> Digital SMS transaction logs and timestamps preserved for forensic verification.</li>
+                )}
+                {formData.evidenceChecklist.accountBlocked && (
+                  <li><strong style={{ color: '#dc2626' }}>[✓] Safeguard Action:</strong> Compromised credentials / UPI ID / debit card blocked via official bank helpline.</li>
+                )}
+              </ul>
+            </div>
+
+            {/* Section IV: Statutory Provisions & Regulatory Dispute Grounds */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">IV. Statutory References &amp; Regulatory Dispute Grounds</div>
+              <div className="docket-print-statute-box">
+                <div className="docket-print-statute-item">
+                  <strong>1. Information Technology Act, 2000:</strong> Section 66D (Cheating by personation using computer resource), Section 66C (Identity theft), Section 43 (Unauthorized computer data access).
+                </div>
+                <div className="docket-print-statute-item">
+                  <strong>2. Bharatiya Nyaya Sanhita, 2023 (BNS):</strong> Section 318 (Cheating and dishonestly inducing delivery of property), Section 319 (Cheating by personation), Section 336 (Forgery of electronic record).
+                </div>
+                <div className="docket-print-statute-item">
+                  <strong>3. Reserve Bank of India Regulatory Mandate:</strong> Circular DBR.No.Leg.BC.78/09.07.005/2017-18 dated July 6, 2017 (Customer Protection – Limiting Liability of Customers in Unauthorised Electronic Banking Transactions) mandating zero or limited liability upon prompt reporting.
+                </div>
+              </div>
+            </div>
+
+            {/* Section V: Formal Prayer & Urgent Relief Sought */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">V. Formal Prayer &amp; Urgent Relief Sought</div>
+              <div className="docket-print-statute-box">
+                <div className="docket-print-statute-item">
+                  <strong>1. To National Cybercrime Coordination Centre (I4C) &amp; Police:</strong> Dispatch an immediate CFCFRMS inter-bank hold alert to the recipient bank nodal desk to freeze beneficiary account ({benefFormatted}) and halt secondary mule dissemination.
+                </div>
+                <div className="docket-print-statute-item">
+                  <strong>2. To {bankDisplayName}:</strong> Initiate an immediate chargeback / recall request through NPCI / clearing channels, record this unauthorized transaction dispute, and protect customer liability under RBI regulations.
+                </div>
+              </div>
+            </div>
+
+            {/* Section VI: Operational Guidance & Disclaimer */}
+            <div className="docket-print-section">
+              <div className="docket-print-section-title">VI. Operational Guidance &amp; Privacy Confirmation</div>
+              <div className="docket-print-text-block">
+                • <strong>Reporting Velocity:</strong> While reporting during the 2–3 hour &quot;Golden Hour&quot; maximizes CFCFRMS inter-bank hold speed, reporting at any time remains legally valid, officially processed 24/7 on 1930 / cybercrime.gov.in, and necessary for bank dispute protection.<br />
+                • <strong>Inter-Bank Realities:</strong> Account holds depend on transaction routing speed; fund recovery cannot be guaranteed.<br />
+                • <strong>Privacy Guarantee:</strong> This docket was compiled client-side in browser memory through the Cyber Law Awareness Portal. Zero personal details or transaction numbers were transmitted to or stored on any web server.
+              </div>
+            </div>
+
+            {/* Verification Sign-Off Area */}
+            <div className="docket-print-section" style={{ marginTop: '12pt' }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', paddingTop: '16pt' }}>
+                <div>
+                  <div style={{ borderTop: '1pt solid #0f2537', width: '180pt', marginBottom: '3pt' }}></div>
+                  <span style={{ fontSize: '8pt', color: '#4b5563' }}>Signature of Affected Account Holder</span>
+                </div>
+                <div>
+                  <div style={{ borderTop: '1pt solid #0f2537', width: '140pt', marginBottom: '3pt' }}></div>
+                  <span style={{ fontSize: '8pt', color: '#4b5563' }}>Bank / Police Acknowledgement Stamp</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Print Footer */}
+            <footer className="docket-print-footer">
+              <span>National Cybercrime Helpline: 1930 • Portal: cybercrime.gov.in</span>
+              <span>Personal Incident Record • Zero Server Telemetry</span>
+            </footer>
+          </div>
+        )}
       </div>
     </div>
   );

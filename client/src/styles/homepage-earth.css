@@ -1300,7 +1300,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 56px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .homepage-wrapper .moments-narrative-flow {
@@ -1321,6 +1321,7 @@
   justify-content: space-between;
   transition: all 220ms ease;
   opacity: 1;
+  cursor: pointer;
 }
 
 .homepage-wrapper .moment-story-node.is-active-moment {
@@ -1472,17 +1473,20 @@
 
 /* Panel 2: Investigate & Verify Workspace (Desktop Sticky Stage) */
 .homepage-wrapper .moments-visual-stage-rail {
-  position: sticky;
-  top: calc(var(--header-height, 68px) + 16px);
+  position: relative;
+  height: 100%;
+  align-self: stretch;
   z-index: 10;
 }
 
 .homepage-wrapper .moments-evidence-stage {
+  position: sticky;
+  top: calc(var(--header-height, 68px) + 20px);
   background-color: var(--et-soft-ivory);
   border: 1px solid var(--et-natural-sand);
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(48, 47, 41, 0.05);
-  max-height: calc(100vh - var(--header-height, 68px) - 32px);
+  max-height: calc(100vh - var(--header-height, 68px) - 36px);
   display: flex;
   flex-direction: column;
   overflow: hidden;

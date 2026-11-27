@@ -137,24 +137,39 @@ export default function DigitalMomentsSection() {
     const evaluateActiveSituation = () => {
       if (isClickingRef.current) return;
 
-      const readingLine = window.innerHeight * 0.38;
+      const viewportHeight = window.innerHeight;
+      const readingLine = viewportHeight * 0.4;
       let bestId = null;
       let minDistance = Infinity;
 
-      MOMENTS_DATA.forEach((moment) => {
-        const el = document.getElementById(`moment-item-${moment.id}`);
-        if (!el) return;
-        const rect = el.getBoundingClientRect();
-        // Check if card is within the active vertical range
-        if (rect.bottom > 80 && rect.top < window.innerHeight - 80) {
-          const cardMid = rect.top + Math.min(rect.height * 0.4, 250);
-          const distance = Math.abs(cardMid - readingLine);
-          if (distance < minDistance) {
-            minDistance = distance;
-            bestId = moment.id;
-          }
+      // Section boundary check for bottom anchoring
+      const sectionEl = document.querySelector('.digital-moments-section');
+      if (sectionEl) {
+        const secRect = sectionEl.getBoundingClientRect();
+        // If bottom of the moments section is entering the lower viewport, lock Situation 03
+        if (secRect.bottom <= viewportHeight + 120 && secRect.bottom > 0) {
+          bestId = MOMENTS_DATA[MOMENTS_DATA.length - 1].id;
+        } else if (secRect.top >= 40) {
+          bestId = MOMENTS_DATA[0].id;
         }
-      });
+      }
+
+      if (!bestId) {
+        MOMENTS_DATA.forEach((moment) => {
+          const el = document.getElementById(`moment-item-${moment.id}`);
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          // Card has meaningful presence in the viewport
+          if (rect.bottom > 60 && rect.top < viewportHeight - 60) {
+            const cardMid = (rect.top + rect.bottom) / 2;
+            const distance = Math.abs(cardMid - readingLine);
+            if (distance < minDistance) {
+              minDistance = distance;
+              bestId = moment.id;
+            }
+          }
+        });
+      }
 
       if (bestId) {
         setActiveMomentId((prev) => (prev !== bestId ? bestId : prev));
@@ -242,6 +257,13 @@ export default function DigitalMomentsSection() {
                   className={`moment-story-node ${isActive ? 'is-active-moment' : ''}`}
                   aria-current={isActive ? 'step' : undefined}
                   tabIndex={0}
+                  onClick={() => handleSelectMoment(moment.id)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      handleSelectMoment(moment.id);
+                    }
+                  }}
                   onFocus={() => !isMobile && setActiveMomentId(moment.id)}
                 >
                   <div className="moment-node-main-content">

@@ -14,7 +14,7 @@ import { isValidReviewRecord, getReviewIdentityKey, resolvePathwayTitle, resolve
  * - NO composite scores or blended awareness averages.
  * - NO psychometric, clinical, or formal legal certification claims.
  * - Authoritative backend-derived data only; missing values rendered honestly as 'Pending'.
- * - Clean `@media print` support for letter/A4 printing and PDF generation.
+ * - On-screen inspection modal for comprehensive learner review.
  */
 
 const CANONICAL_DIMENSIONS = [
@@ -121,10 +121,6 @@ export default function DefensivePortfolioModal({
   const sessions = portfolioData?.behavioralTrajectory?.sessions || [];
   const latestSessionVersion = sessions.length > 0 ? sessions[sessions.length - 1].scenarioVersion : 2;
 
-  const handlePrint = () => {
-    window.print();
-  };
-
   return (
     <div 
       className="portfolio-modal-overlay" 
@@ -143,29 +139,15 @@ export default function DefensivePortfolioModal({
         {/* Top Control Bar (Screen Only) */}
         <div className="portfolio-modal-controls print-hidden">
           <div className="portfolio-modal-status-hint">
-            <span>Your Learning Record &bull; View or Save as PDF</span>
-            <span className="portfolio-modal-print-tip"> (Tip: In browser print settings, uncheck &ldquo;Headers and footers&rdquo; for a clean copy)</span>
+            <span>Verified Defensive Learning Portfolio</span>
           </div>
           <div className="portfolio-modal-buttons">
-            <button 
-              type="button" 
-              onClick={handlePrint} 
-              className="btn btn-primary portfolio-btn-print"
-              aria-label="Print or Save Learning Record as PDF"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <polyline points="6 9 6 2 18 2 18 9"></polyline>
-                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
-                <rect x="6" y="14" width="12" height="8"></rect>
-              </svg>
-              <span>Print / Save PDF</span>
-            </button>
             <button 
               type="button" 
               onClick={onClose} 
               className="btn btn-secondary portfolio-btn-close"
               ref={closeButtonRef}
-              aria-label="Close Learning Record"
+              aria-label="Close Portfolio"
             >
               Close
             </button>

@@ -26,8 +26,7 @@ export default function PrimaryFocus({
   nextIncompletePathway,
   nextReinforcePathway,
   onLaunchRunner,
-  onLaunchQuizRecall,
-  onOpenPortfolioModal
+  onLaunchQuizRecall
 }) {
   let effectivePathways = pathwaysWithStatus;
   if ((!effectivePathways || effectivePathways.length === 0) && (nextIncompletePathway || nextReinforcePathway)) {

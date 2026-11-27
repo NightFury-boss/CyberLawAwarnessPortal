@@ -9,7 +9,6 @@ import { selectJourneyStage } from '../../utils/dashboardJourneySelectors.js';
  * - An integrated 4-Stage Learning Journey Map showing the relationship between First Check,
  *   Curriculum Lessons & Pathways, Final Check, and Longitudinal Defensive Evolution.
  * - Integrated 4-pillar Orientation Ledger unifying curriculum, pathways, quizzes, and concept practice.
- * - Direct trigger for the certified Defensive Portfolio / Verified Learning Record.
  * - Fully neutral, self-paced, learner-initiated practice presentation (zero scheduling/overdue pressure).
  */
 export default function AtelierMasthead({
@@ -25,9 +24,8 @@ export default function AtelierMasthead({
   quizAttemptsCount = 0,
   completedRecallCount = 0,
   passedRecallCount = 0,
-  conceptRecallCount = 0,
-  dueRecallCount = 0, // Backward-compatibility fallback
-  onOpenPortfolioModal
+  _conceptRecallCount = 0,
+  _dueRecallCount = 0 // Backward-compatibility fallback
 }) {
   const stage = selectJourneyStage({
     hasBaseline,
@@ -120,7 +118,7 @@ export default function AtelierMasthead({
         return {
           status: 'upcoming',
           badge: 'Future Stage',
-          summary: 'Six-dimension behavioral comparison and verified learning record.'
+          summary: 'Six-dimension behavioral comparison and verified defensive portfolio.'
         };
 
       default:
@@ -155,7 +153,7 @@ export default function AtelierMasthead({
         </div>
       </div>
 
-      {/* Hero: Editorial Intro & Verified Portfolio Action */}
+      {/* Hero: Editorial Intro */}
       <div className="atelier-masthead-hero">
         <div className="atelier-hero-text">
           <h1>
@@ -164,23 +162,6 @@ export default function AtelierMasthead({
           <p>
             {stage.message}
           </p>
-
-          {onOpenPortfolioModal && (
-            <button
-              type="button"
-              onClick={onOpenPortfolioModal}
-              className="atelier-portfolio-trigger print-hidden"
-              aria-label="View and print your verified learning record"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                <polyline points="14 2 14 8 20 8"></polyline>
-                <line x1="16" y1="13" x2="8" y2="13"></line>
-                <line x1="16" y1="17" x2="8" y2="17"></line>
-              </svg>
-              <span>Verified Learning Record</span>
-            </button>
-          )}
         </div>
       </div>
 

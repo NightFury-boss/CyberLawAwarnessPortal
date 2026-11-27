@@ -2507,16 +2507,14 @@ h1, .page-title, .editorial-heading, .editorial-page-title {
 @keyframes portalPageSettle {
   0% {
     opacity: 0;
-    transform: translateY(6px);
   }
   100% {
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
 .portal-page-settle {
-  animation: portalPageSettle 210ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  animation: portalPageSettle 180ms ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5046,7 +5044,7 @@ div[onClick]:hover {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
   gap: clamp(32px, 4vw, 56px);
-  align-items: start;
+  align-items: stretch;
 }
 
 .moments-narrative-flow {
@@ -5063,6 +5061,7 @@ div[onClick]:hover {
   position: relative;
   transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
   box-shadow: 0 1px 3px rgba(48, 43, 39, 0.03);
+  cursor: pointer;
 }
 
 .moment-story-node:hover,
@@ -5248,16 +5247,22 @@ div[onClick]:hover {
 
 /* RIGHT COLUMN: STICKY EVIDENCE STAGE */
 .moments-visual-stage-rail {
-  position: sticky;
-  top: calc(var(--header-height, 68px) + 24px);
+  position: relative;
+  height: 100%;
+  align-self: stretch;
   z-index: 10;
 }
 
 .moments-evidence-stage {
+  position: sticky;
+  top: calc(var(--header-height, 68px) + 20px);
   background-color: var(--color-surface-card, #FCFAF5);
   border: 1px solid var(--color-border, var(--color-border, #DED6C9));
   border-radius: 8px;
   box-shadow: 0 4px 20px rgba(48, 43, 39, 0.05);
+  max-height: calc(100vh - var(--header-height, 68px) - 36px);
+  display: flex;
+  flex-direction: column;
   overflow: hidden;
 }
 
@@ -8917,6 +8922,7 @@ div[onClick]:hover {
   gap: 18px;
   align-items: stretch;
   scroll-margin-top: calc(var(--header-height, 68px) + 24px);
+  cursor: pointer;
 }
 
 .stage-spine-column {
@@ -8983,6 +8989,7 @@ div[onClick]:hover {
   padding: 24px 26px;
   box-shadow: 0 1px 4px rgba(48, 43, 39, 0.02);
   transition: border-color 220ms ease, box-shadow 220ms ease;
+  cursor: pointer;
 }
 
 .incident-stage-block.is-current-stage .stage-content-card {
@@ -10077,31 +10084,10 @@ main > .container,
   color: var(--text-secondary, #506173);
 }
 
-.portfolio-modal-print-tip {
-  font-size: 0.76rem;
-  font-weight: 500;
-  text-transform: none;
-  letter-spacing: normal;
-  color: var(--text-tertiary, #64748b);
-  margin-left: 4px;
-}
-
-
 .portfolio-modal-buttons {
   display: flex;
   align-items: center;
   gap: 10px;
-}
-
-.portfolio-btn-print {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 16px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  border-radius: 4px;
-  cursor: pointer;
 }
 
 .portfolio-btn-close {
@@ -10539,581 +10525,6 @@ main > .container,
   color: var(--color-text-muted, #6F665D);
   border-top: 1px solid #e6e2d8;
   padding-top: 10px;
-}
-
-/* ==========================================================================
-   Print Stylesheet for Defensive Portfolio Statement
-   ========================================================================== */
-
-@media print {
-  @page {
-    size: auto;
-    margin: 14mm 14mm 16mm 14mm;
-  }
-
-  *,
-  *::before,
-  *::after {
-    -webkit-print-color-adjust: exact !important;
-    print-color-adjust: exact !important;
-    box-sizing: border-box !important;
-  }
-
-  html,
-  body {
-    width: 100% !important;
-    height: auto !important;
-    min-height: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-    font-size: 10pt !important;
-    line-height: 1.4 !important;
-    overflow: visible !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Complete Screen Chrome & Dashboard Isolation
-     ------------------------------------------------------------------------- */
-  header.navbar,
-  nav,
-  aside,
-  .workspace-sidebar,
-  .workspace-topbar,
-  .top-header,
-  .site-footer,
-  footer:not(.portfolio-doc-footer),
-  .print-hidden,
-  .portfolio-modal-controls,
-  .desk-header,
-  .desk-focus-section,
-  .desk-stats-inline,
-  .desk-two-cols,
-  .desk-trajectory-split,
-  .desk-section,
-  .portfolio-empty-hint,
-  .btn {
-    display: none !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Modal Neutralization for Seamless Multi-Page Pagination
-     ------------------------------------------------------------------------- */
-  .portfolio-modal-overlay {
-    position: static !important;
-    display: block !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    background: transparent !important;
-    backdrop-filter: none !important;
-    overflow: visible !important;
-  }
-
-  .portfolio-modal-container {
-    position: static !important;
-    display: block !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    margin: 0 !important;
-    padding: 0 !important;
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    border: none !important;
-    box-shadow: none !important;
-    border-radius: 0 !important;
-    overflow: visible !important;
-  }
-
-  .portfolio-document {
-    padding: 0 !important;
-    margin: 0 !important;
-    width: 100% !important;
-    background: #ffffff !important;
-    background-color: #ffffff !important;
-    color: #0f172a !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Orphan & Widow Protection (Headings Never Stranded Alone)
-     ------------------------------------------------------------------------- */
-  h1, h2, h3, h4, h5, h6,
-  .portfolio-doc-header,
-  .portfolio-pillar-header,
-  .portfolio-subentry-header,
-  .portfolio-footer-heading {
-    page-break-after: avoid !important;
-    break-after: avoid !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Document Header & Metadata
-     ------------------------------------------------------------------------- */
-  .portfolio-doc-header {
-    border-bottom: 2pt solid var(--color-text-primary, #302B27) !important;
-    padding-bottom: 10pt !important;
-    margin-bottom: 12pt !important;
-  }
-
-  .portfolio-institution {
-    font-size: 7.5pt !important;
-    font-weight: 800 !important;
-    letter-spacing: 1.5px !important;
-    color: var(--color-text-primary, #302B27) !important;
-  }
-
-  .portfolio-framework {
-    font-size: 7pt !important;
-    color: #64748b !important;
-  }
-
-  .portfolio-doc-title {
-    font-size: 17pt !important;
-    font-weight: 800 !important;
-    color: var(--color-text-primary, #302B27) !important;
-    margin: 4pt 0 4pt 0 !important;
-    line-height: 1.15 !important;
-  }
-
-  .portfolio-doc-subtitle {
-    font-size: 8.5pt !important;
-    color: #475569 !important;
-    margin: 0 0 10pt 0 !important;
-    line-height: 1.35 !important;
-  }
-
-  .portfolio-meta-grid {
-    background-color: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 0 !important;
-    padding: 8pt 12pt !important;
-    margin-bottom: 12pt !important;
-    display: grid !important;
-    grid-template-columns: repeat(4, 1fr) !important;
-    gap: 8pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  .portfolio-meta-cell .meta-label {
-    font-size: 7pt !important;
-    font-weight: 700 !important;
-    color: #64748b !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-  }
-
-  .portfolio-meta-cell .meta-value {
-    font-size: 8.5pt !important;
-    font-weight: 700 !important;
-    color: var(--color-text-primary, #302B27) !important;
-    margin-top: 2pt !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Educational Notice
-     ------------------------------------------------------------------------- */
-  .portfolio-disclosure-note {
-    background-color: #f8fafc !important;
-    border-left: 3pt solid var(--color-text-primary, #302B27) !important;
-    border-top: 1px solid #e2e8f0 !important;
-    border-right: 1px solid #e2e8f0 !important;
-    border-bottom: 1px solid #e2e8f0 !important;
-    border-radius: 0 !important;
-    padding: 7pt 10pt !important;
-    font-size: 8pt !important;
-    line-height: 1.4 !important;
-    color: #334155 !important;
-    margin-bottom: 16pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Pillars & Natural Flow
-     ------------------------------------------------------------------------- */
-  .portfolio-pillar-section {
-    page-break-inside: auto !important;
-    break-inside: auto !important;
-    margin-bottom: 20pt !important;
-  }
-
-  .portfolio-pillar-header {
-    display: flex !important;
-    align-items: flex-start !important;
-    gap: 10pt !important;
-    margin-bottom: 8pt !important;
-  }
-
-  .portfolio-pillar-header .pillar-num {
-    background-color: var(--color-text-primary, #302B27) !important;
-    color: #ffffff !important;
-    font-size: 7pt !important;
-    font-weight: 800 !important;
-    padding: 2pt 5pt !important;
-    border-radius: 2pt !important;
-    letter-spacing: 0.5px !important;
-  }
-
-  .portfolio-pillar-header .pillar-title {
-    font-size: 11.5pt !important;
-    font-weight: 700 !important;
-    color: var(--color-text-primary, #302B27) !important;
-    margin: 0 0 2pt 0 !important;
-  }
-
-  .portfolio-pillar-header .pillar-desc {
-    font-size: 8pt !important;
-    color: #475569 !important;
-    line-height: 1.35 !important;
-    margin: 0 !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Subentry (Delayed Recall)
-     ------------------------------------------------------------------------- */
-  .portfolio-subentry {
-    margin-top: 16pt !important;
-    padding-top: 12pt !important;
-    border-top: 1px dashed #cbd5e1 !important;
-    page-break-inside: auto !important;
-    break-inside: auto !important;
-  }
-
-  .portfolio-subentry-header {
-    margin-bottom: 8pt !important;
-  }
-
-  .portfolio-subentry-title {
-    font-size: 9.5pt !important;
-    font-weight: 700 !important;
-    color: var(--color-text-primary, #302B27) !important;
-    margin: 0 0 2pt 0 !important;
-  }
-
-  .portfolio-subentry-desc {
-    font-size: 7.8pt !important;
-    color: #506173 !important;
-    line-height: 1.3 !important;
-    margin: 0 0 8pt 0 !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Summary Metrics & Chips
-     ------------------------------------------------------------------------- */
-  .portfolio-summary-metrics {
-    display: flex !important;
-    gap: 8pt !important;
-    margin-bottom: 8pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  .portfolio-metric-chip {
-    background-color: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 0 !important;
-    padding: 3pt 8pt !important;
-    display: flex !important;
-    align-items: baseline !important;
-    gap: 5pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  .metric-chip-num {
-    font-size: 10.5pt !important;
-    font-weight: 700 !important;
-    color: var(--color-text-primary, #302B27) !important;
-  }
-
-  .metric-chip-label {
-    font-size: 6.8pt !important;
-    font-weight: 700 !important;
-    color: #64748b !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.4px !important;
-  }
-
-  .portfolio-stat-summary-bar {
-    font-size: 7.8pt !important;
-    color: #475569 !important;
-    margin-bottom: 6pt !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Table Architecture & Repetitive Header Pagination
-     ------------------------------------------------------------------------- */
-  .portfolio-table-wrap {
-    border: 1px solid #1e293b !important;
-    border-radius: 0 !important;
-    background-color: #ffffff !important;
-    overflow: visible !important;
-    margin-bottom: 10pt !important;
-  }
-
-  .portfolio-table {
-    width: 100% !important;
-    border-collapse: collapse !important;
-    table-layout: fixed !important;
-    page-break-inside: auto !important;
-    break-inside: auto !important;
-  }
-
-  .portfolio-table thead {
-    display: table-header-group !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  .portfolio-table tbody {
-    display: table-row-group !important;
-  }
-
-  .portfolio-table tr {
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  .portfolio-table th {
-    background-color: #f1f5f9 !important;
-    color: #0f172a !important;
-    font-weight: 700 !important;
-    font-size: 7.2pt !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.5px !important;
-    padding: 6pt 8pt !important;
-    border-bottom: 1.5pt solid #0f172a !important;
-    border-top: none !important;
-    border-left: none !important;
-    border-right: none !important;
-    text-align: left !important;
-  }
-
-  .portfolio-table td {
-    padding: 6pt 8pt !important;
-    border-bottom: 1px solid #cbd5e1 !important;
-    border-top: none !important;
-    border-left: none !important;
-    border-right: none !important;
-    color: #0f172a !important;
-    font-size: 8pt !important;
-    vertical-align: top !important;
-    word-break: break-word !important;
-    overflow-wrap: break-word !important;
-    line-height: 1.35 !important;
-  }
-
-  .portfolio-table tr:last-child td {
-    border-bottom: none !important;
-  }
-
-  .portfolio-table td strong {
-    color: #0f172a !important;
-    font-weight: 700 !important;
-  }
-
-  .portfolio-table-sub {
-    font-size: 7pt !important;
-    color: #64748b !important;
-    margin-top: 1pt !important;
-    line-height: 1.25 !important;
-  }
-
-  .portfolio-dim-code {
-    font-size: 6.8pt !important;
-    color: #64748b !important;
-    margin-top: 1pt !important;
-    line-height: 1.25 !important;
-  }
-
-  .portfolio-date-cell {
-    font-size: 7.5pt !important;
-    color: #475569 !important;
-    white-space: nowrap !important;
-  }
-
-  .portfolio-percentage {
-    font-size: 8.5pt !important;
-    font-weight: 700 !important;
-    color: #0f172a !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Monochrome-Safe Badges, Tags & Evolution Shifts
-     ------------------------------------------------------------------------- */
-  .portfolio-score-tag {
-    display: inline-block !important;
-    background-color: #f1f5f9 !important;
-    border: 1px solid #0f172a !important;
-    color: #0f172a !important;
-    font-size: 7.2pt !important;
-    font-weight: 700 !important;
-    padding: 1pt 5pt !important;
-    border-radius: 2pt !important;
-    white-space: nowrap !important;
-  }
-
-  .portfolio-sub-tag {
-    font-size: 7.5pt !important;
-    color: #475569 !important;
-  }
-
-  .portfolio-badge-completed {
-    display: inline-block !important;
-    background-color: #ffffff !important;
-    border: 1px solid #475569 !important;
-    color: #0f172a !important;
-    font-size: 7pt !important;
-    font-weight: 600 !important;
-    padding: 1pt 5pt !important;
-    border-radius: 2pt !important;
-    white-space: nowrap !important;
-  }
-
-  .portfolio-badge-reinforced {
-    display: inline-block !important;
-    background-color: #f8fafc !important;
-    border: 1.5px solid #0f172a !important;
-    color: #0f172a !important;
-    font-size: 7pt !important;
-    font-weight: 700 !important;
-    padding: 1pt 5pt !important;
-    border-radius: 2pt !important;
-    white-space: nowrap !important;
-  }
-
-  .portfolio-badge-passed {
-    display: inline-block !important;
-    background-color: #f8fafc !important;
-    border: 1px solid #166534 !important;
-    color: #14532d !important;
-    font-size: 7pt !important;
-    font-weight: 700 !important;
-    padding: 1pt 5pt !important;
-    border-radius: 2pt !important;
-    white-space: nowrap !important;
-  }
-
-  .portfolio-badge-review {
-    display: inline-block !important;
-    background-color: #ffffff !important;
-    border: 1px dashed #64748b !important;
-    color: #1e293b !important;
-    font-size: 7pt !important;
-    font-weight: 600 !important;
-    padding: 1pt 5pt !important;
-    border-radius: 2pt !important;
-    white-space: nowrap !important;
-  }
-
-  .portfolio-state-pill {
-    display: inline-block !important;
-    background-color: #f8fafc !important;
-    border: 1px solid #64748b !important;
-    color: #0f172a !important;
-    font-size: 7pt !important;
-    font-weight: 600 !important;
-    padding: 1.5pt 4pt !important;
-    border-radius: 2pt !important;
-    white-space: normal !important;
-    word-break: normal !important;
-    overflow-wrap: break-word !important;
-    text-align: center !important;
-    line-height: 1.25 !important;
-  }
-
-  .shift-up,
-  .shift-down,
-  .shift-steady {
-    font-size: 7.8pt !important;
-    font-weight: 700 !important;
-    color: #0f172a !important;
-    white-space: nowrap !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Empty States (Fact-Only, Stripped of Interactive Prompts)
-     ------------------------------------------------------------------------- */
-  .portfolio-empty-box,
-  .portfolio-empty-subbox {
-    background-color: #f8fafc !important;
-    border: 1px dashed #94a3b8 !important;
-    border-radius: 0 !important;
-    padding: 8pt 12pt !important;
-    margin-bottom: 8pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-    text-align: left !important;
-  }
-
-  .portfolio-empty-box p,
-  .portfolio-empty-subbox p {
-    margin: 0 !important;
-    font-size: 8pt !important;
-    font-weight: 600 !important;
-    color: #334155 !important;
-  }
-
-  /* -------------------------------------------------------------------------
-     Document Footer & Verification Methodology
-     ------------------------------------------------------------------------- */
-  .portfolio-doc-footer {
-    display: block !important;
-    border-top: 1.5pt solid var(--color-text-primary, #302B27) !important;
-    padding-top: 10pt !important;
-    margin-top: 16pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  .portfolio-footer-box {
-    background-color: #f8fafc !important;
-    border: 1px solid #cbd5e1 !important;
-    border-radius: 0 !important;
-    padding: 8pt 12pt !important;
-    margin-bottom: 8pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
-
-  .portfolio-footer-heading {
-    font-size: 7.5pt !important;
-    font-weight: 800 !important;
-    color: var(--color-text-primary, #302B27) !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.6px !important;
-    margin: 0 0 4pt 0 !important;
-  }
-
-  .portfolio-footer-notes {
-    margin: 0 !important;
-    padding-left: 14pt !important;
-    font-size: 7.5pt !important;
-    color: #334155 !important;
-    line-height: 1.4 !important;
-  }
-
-  .portfolio-footer-notes li {
-    margin-bottom: 2pt !important;
-  }
-
-  .portfolio-footer-signoff {
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-    flex-wrap: wrap !important;
-    gap: 6pt !important;
-    font-size: 7pt !important;
-    color: #64748b !important;
-    border-top: 1px solid #e2e8f0 !important;
-    padding-top: 6pt !important;
-    page-break-inside: avoid !important;
-    break-inside: avoid !important;
-  }
 }
 
 /* ========================================================================= */

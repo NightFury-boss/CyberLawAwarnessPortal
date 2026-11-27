@@ -122,44 +122,66 @@ export default function ScrollLinkedIncidentCase() {
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
-  // IntersectionObserver to sync active stage with scroll position
+  // Synchronized scroll tracking with viewport reading-line and boundary detection
   useEffect(() => {
-    const prefersReducedMotion = typeof window !== 'undefined' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let ticking = false;
 
-    if (prefersReducedMotion) return;
-
-    const observerOptions = {
-      root: null,
-      rootMargin: '-20% 0px -50% 0px',
-      threshold: [0, 0.25, 0.5]
-    };
-
-    const handleIntersect = (entries) => {
+    const evaluateActiveStage = () => {
       if (isClicking.current) return;
 
-      const visibleEntries = entries.filter((e) => e.isIntersecting);
-      if (visibleEntries.length > 0) {
-        const targetLine = window.innerHeight * 0.35;
-        visibleEntries.sort((a, b) => {
-          return Math.abs(a.boundingClientRect.top - targetLine) - Math.abs(b.boundingClientRect.top - targetLine);
-        });
-        const id = visibleEntries[0].target.getAttribute('data-stage-id');
-        if (id) {
-          setActiveStageId(id);
+      const viewportHeight = window.innerHeight;
+      const readingLine = viewportHeight * 0.38;
+      let bestId = null;
+      let minDistance = Infinity;
+
+      // Check enclosure boundary for bottom anchoring (Stage 04: Safer Action)
+      const frameEl = document.querySelector('.incident-dossier-frame');
+      if (frameEl) {
+        const frameRect = frameEl.getBoundingClientRect();
+        // If bottom of the dossier frame is within or above viewport bottom, lock stage 04
+        if (frameRect.bottom <= viewportHeight + 120 && frameRect.bottom > 0) {
+          bestId = CASE_014_STAGES[CASE_014_STAGES.length - 1].id;
+        } else if (frameRect.top >= 40) {
+          bestId = CASE_014_STAGES[0].id;
         }
+      }
+
+      if (!bestId) {
+        CASE_014_STAGES.forEach((stage) => {
+          const el = document.getElementById(`incident-stage-${stage.id}`);
+          if (!el) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.bottom > 50 && rect.top < viewportHeight - 50) {
+            const stageMid = (rect.top + rect.bottom) / 2;
+            const distance = Math.abs(stageMid - readingLine);
+            if (distance < minDistance) {
+              minDistance = distance;
+              bestId = stage.id;
+            }
+          }
+        });
+      }
+
+      if (bestId) {
+        setActiveStageId((prev) => (prev !== bestId ? bestId : prev));
       }
     };
 
-    const observer = new IntersectionObserver(handleIntersect, observerOptions);
+    const handleScroll = () => {
+      if (!ticking) {
+        window.requestAnimationFrame(() => {
+          evaluateActiveStage();
+          ticking = false;
+        });
+        ticking = true;
+      }
+    };
 
-    CASE_014_STAGES.forEach((stage) => {
-      const el = document.getElementById(`incident-stage-${stage.id}`);
-      if (el) observer.observe(el);
-    });
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    evaluateActiveStage();
 
     return () => {
-      observer.disconnect();
+      window.removeEventListener('scroll', handleScroll);
       if (clickTimeout.current) clearTimeout(clickTimeout.current);
     };
   }, []);
@@ -171,7 +193,9 @@ export default function ScrollLinkedIncidentCase() {
     isClicking.current = true;
     setActiveStageId(stageId);
 
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = typeof window !== 'undefined' &&
+      window.matchMedia &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const headerOffset = 90;
     const targetY = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
 
@@ -183,7 +207,7 @@ export default function ScrollLinkedIncidentCase() {
     if (clickTimeout.current) clearTimeout(clickTimeout.current);
     clickTimeout.current = setTimeout(() => {
       isClicking.current = false;
-    }, 600);
+    }, 750);
   };
 
   const activeIndex = CASE_014_STAGES.findIndex((s) => s.id === activeStageId);
@@ -316,6 +340,14 @@ export default function ScrollLinkedIncidentCase() {
                 data-stage-id={stg.id}
                 className={`incident-stage-block ${isCur ? 'is-current-stage' : ''} ${stg.severityClass}`}
                 aria-current={isCur ? 'step' : undefined}
+                tabIndex={0}
+                onClick={() => handleStepClick(stg.id)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    handleStepClick(stg.id);
+                  }
+                }}
               >
                 {/* Connecting Spine Visual */}
                 <div className="stage-spine-column" aria-hidden="true">
